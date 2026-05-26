@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fapi-mcp"
+version = "0.1.0"
+description = "MCP server for the FAPI auto-parts catalog API (OEM cross-references, vehicle applicability, parts lookup)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "FAPI", email = "development.iisis@gmail.com" }]
+keywords = ["mcp", "model-context-protocol", "auto-parts", "automotive", "oem", "cross-reference", "fapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+fapi-mcp = "fapi_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/fapi-dev/fapi-mcp"
+Documentation = "https://fapi-dev.github.io/catalog-openapi/"
+Repository = "https://github.com/fapi-dev/fapi-mcp"
+Issues = "https://github.com/fapi-dev/fapi-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fapi_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
